@@ -21,7 +21,7 @@ built for 41 models and running on a tactix 8.
 
 | Project | Type | Status |
 |---|---|---|
-| Digital Face | Watch face | **v0.4.0**, builds for 41 round AMOLED models |
+| Digital Face | Watch face | **v0.5.0**, builds for 41 round AMOLED models, in beta on the Connect IQ Store |
 | Torch app | Watch app | Flashlight test: LED color and strobe |
 | Torch toggle | Watch app + complication | Turns the LED on/off and exits; publishes a complication so a watch face can launch it |
 | Probe face | Watch face | Device probe: Hebrew rendering, long press, double press, `Complications.exitTo` |
@@ -33,7 +33,9 @@ built for 41 models and running on a tactix 8.
 - **Two arcs**: steps toward the daily goal (footprints) and battery (cells that drain from both ends)
 - **4 layouts** and **6 data slots**, each one set to any of 15 metrics: heart rate, stress, Body Battery, steps, calories, altitude, floors, intensity minutes, Pulse Ox, respiration, temperature, notifications, battery, sunrise/sunset, distance
 - **Cards with sparklines** (last hours of heart rate, stress, Body Battery, altitude, SpO2) or a goal bar
-- **8 background styles**: none, flame, sunset, running track, heart-rate rings, live, sea and summer, solid color, with 4 palettes (warm, tactical, camping, sea) and 3 intensity levels
+- **6 backgrounds**: none, flame, sunset, running track, sea, solid color, with 3 intensity levels. The background colors follow the color theme by default, or one of 4 palettes (warm, tactical, camping, sea)
+- **Live layers on any background**: time of day shifts the colors (golden morning, red evening, blue night), and the weather is drawn on top: sun or moon, clouds, rain, snow, storm and fog. Heart-rate rings go over everything. With no background, the live layers draw the scene themselves: sunrise, bright midday, dusk and a starry night. Live layers have their own intensity
+- **One "Colors" menu** on the watch (theme, background, live background) that shows only the options the chosen background uses. On the phone the same settings are grouped
 - **5 color themes** and **8 languages**: English, Hebrew, Spanish, French, German, Italian, Portuguese, Russian, or follow the watch language
 - **Settings in two places**: the Garmin Connect phone app and an on-watch menu, both writing the same properties
 - **Long press** on the face opens a chosen complication, meaning any app or system feature that publishes one
@@ -60,7 +62,7 @@ V2 (arcs + cards + rows) · A (six equal slots) · B (big cards + row) · C (arc
   <img src="images/bg-flame-tactical.jpg" width="150" alt="Flame, tactical palette">
 </p>
 
-Flame · Sunset · Running track · Heart-rate rings · Sea and summer · Flame with the tactical palette
+Flame · Sunset · Running track · Heart-rate rings (live layer) · Sea · Flame with the tactical palette
 
 ### Live background, without the data on top
 
@@ -96,7 +98,7 @@ flowchart LR
     R --> D["draw bitmap, arcs,<br/>time, data slots"]
 ```
 
-- **Memory.** A watch face gets about 124 KB. Background images would not fit, so every background is drawn in code, rendered once into a `BufferedBitmap` (graphics pool, not the app heap) and redrawn only when its inputs change. The face uses about 45 KB.
+- **Memory.** A watch face gets about 124 KB. Background images would not fit, so every background is drawn in code, rendered once into a `BufferedBitmap` (graphics pool, not the app heap) and redrawn only when its inputs change. The face uses about 55 KB.
 - **Battery and AMOLED.** Slow data is cached once a minute, and only the metrics that are on screen are loaded. In sleep mode the background is black.
 - **No GPS permission.** Time of day comes from sunrise and sunset at the weather forecast's location. Heart-rate zones come from the user profile.
 - **41 devices from one codebase.** APIs that differ between models are checked at runtime with `has`, and fonts are picked by measuring what fits each screen.
@@ -111,9 +113,9 @@ The background is drawn once into a `BufferedBitmap` and redrawn only when its i
 
 <img src="images/code-background-cache.png" alt="The background is drawn once into a BufferedBitmap and redrawn only when its inputs change. Every other second just copies the bitmap.">
 
-No image assets: gradients and glows are drawn in code, which keeps the face at about 45 KB of its 124 KB budget.
+No image assets: gradients and glows are drawn in code, which keeps the face at about 55 KB of its 124 KB budget.
 
-<img src="images/code-procedural-drawing.png" alt="No image assets: gradients and glows are drawn in code, which keeps the face at about 45 KB of its 124 KB budget.">
+<img src="images/code-procedural-drawing.png" alt="No image assets: gradients and glows are drawn in code, which keeps the face at about 55 KB of its 124 KB budget.">
 
 Time of day from today's sunrise and sunset at the forecast location, so the face needs no GPS permission.
 
@@ -141,10 +143,10 @@ One command builds the face for all 41 supported models.
 
 ## Roadmap
 
-- **v0.5:** flashlight from the watch face (a long press launches the torch toggle), and a tactical theme
+- Flashlight from the watch face (a long press launches the torch toggle), and a tactical theme
 - An analog watch face
 - MIP (non-AMOLED) displays
-- Publishing in the Connect IQ Store
+- Public release in the Connect IQ Store
 
 ## Author
 
