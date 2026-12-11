@@ -1,11 +1,11 @@
-# Garmin Connect IQ - watch faces and apps
+# All-in Live - watch faces for Garmin and Wear OS
 
-Watch faces and apps for Garmin watches, written in **Monkey C** with the **Connect IQ SDK**.
-The two products are **All-in Live Digital** and **All-in Live Analog**, configurable watch faces for round AMOLED watches,
-built for 41 models. All-in Live Digital runs on a tactix 8.
+**All-in Live Digital** and **All-in Live Analog** are configurable watch faces for round AMOLED watches.
+On **Garmin** they are written in **Monkey C** with the **Connect IQ SDK** and built for 41 models (All-in Live Digital runs on a tactix 8).
+On **Wear OS** (Samsung Galaxy Watch, Pixel Watch) All-in Live Digital is written in the **Watch Face Format**, generated from Python.
 
-> **This is a showcase.** The source code lives in a private repository, because the watch faces are
-> headed for the Connect IQ Store. Below are the screens, what the project contains, how it is built,
+> **This is a showcase.** The source code lives in private repositories, one per watch face with a folder per platform,
+> because the watch faces are headed for the Connect IQ Store and Google Play. Below are the screens, what the project contains, how it is built,
 > and excerpts of the real code shown as images. Happy to walk through the full code in an interview.
 
 <p>
@@ -19,14 +19,16 @@ built for 41 models. All-in Live Digital runs on a tactix 8.
 
 ## What the project contains
 
-| Project | Type | Status |
+| Project | Platform | Status |
 |---|---|---|
-| All-in Live Digital | Watch face | **v1.0.0**, builds for 41 round AMOLED models, submitted to the Connect IQ Store (in Garmin review) |
-| All-in Live Analog | Watch face | **v1.0.0**, builds for 41 round AMOLED models, submitted to the Connect IQ Store (in Garmin review) |
-| Torch app | Watch app | Flashlight test: LED color and strobe |
-| Torch toggle | Watch app + complication | Turns the LED on/off and exits; publishes a complication so a watch face can launch it |
-| Probe face | Watch face | Device probe: Hebrew rendering, long press, double press, `Complications.exitTo` |
-| Tools | Scripts | Build for all models, simulator screenshots, demo variants, this showcase |
+| All-in Live Digital | Garmin | **v1.0.0**, builds for 41 round AMOLED models, submitted to the Connect IQ Store (in Garmin review) |
+| All-in Live Digital | Wear OS 5+ | **v0.1.0**, runs in the Wear OS emulator |
+| All-in Live Analog | Garmin | **v1.0.0**, builds for 41 round AMOLED models, submitted to the Connect IQ Store (in Garmin review) |
+| All-in Live Analog | Wear OS 5+ | Next |
+| Torch app | Garmin | Watch app. Flashlight test: LED color and strobe |
+| Torch toggle | Garmin | Watch app + complication. Turns the LED on/off and exits; publishes a complication so a watch face can launch it |
+| Probe face | Garmin | Device probe: Hebrew rendering, long press, double press, `Complications.exitTo` |
+| Tools | Scripts | Build for all models, simulator and emulator screenshots, demo variants, this showcase |
 
 ## All-in Live Digital
 
@@ -122,7 +124,20 @@ Solid · Needle · Dauphine · Sport · Orange hands · Blue hands
 
 Ceiling fan · Propeller · Jet turbine · Jet turbine in black and gold
 
-## How it works
+## All-in Live Digital on Wear OS
+
+<p>
+  <img src="images/wearos-live-night.png" width="260" alt="All-in Live Digital on Wear OS, live sky at night">
+  <img src="images/wearos-track.png" width="260" alt="All-in Live Digital on Wear OS, running track background">
+</p>
+
+*Screenshots from the Wear OS emulator (large round, 454×454).*
+
+- **Watch Face Format.** Google Play takes new watch faces only in this format: XML with no app code. The face has no `onUpdate` to draw in, so every live behavior becomes an expression the system evaluates: the time of day is a condition on the hour, the steps arc is a transform on its end angle, and each battery cell fades by its distance from the middle
+- **One drawing, two platforms.** A Python script writes the XML from the same drawing as the Garmin backgrounds: the same colors, gradients and glows, and the same pseudo-random sequence, so the stars, rain and snow land in the same places
+- **On the watch:** six backgrounds, live weather, heart-rate zone rings, steps arc, battery cells, a second time zone, an accent color and three complication slots for any data the watch offers. Settings in English and Hebrew. Ambient mode keeps only the time, the date and the second time zone
+
+## How it works on Garmin
 
 ```mermaid
 flowchart LR
@@ -151,7 +166,7 @@ that stays outside the repository.
 
 ## Code samples
 
-Excerpts from the private repository, generated from the current code.
+Excerpts from the private repositories, generated from the current code.
 
 The background is drawn once into a `BufferedBitmap` and redrawn only when its inputs change. Every other second just copies the bitmap.
 
@@ -177,19 +192,25 @@ On-watch settings with `Menu2`. They write the same properties as the phone app,
 
 <img src="images/code-watch-menu.png" alt="On-watch settings with Menu2. They write the same properties as the phone app, so both stay in sync.">
 
-One command builds the face for all 41 supported models.
+One command builds the face for all 41 supported Garmin models.
 
-<img src="images/code-build-all.png" alt="One command builds the face for all 41 supported models.">
+<img src="images/code-build-all.png" alt="One command builds the face for all 41 supported Garmin models.">
+
+Wear OS faces are XML with no code, so a Python script writes the XML from the Garmin drawing. The time of day becomes a condition on the hour, and the Garmin pseudo-random sequence is replayed, so the stars land in the same places on both platforms.
+
+<img src="images/code-wearos-port.png" alt="Wear OS faces are XML with no code, so a Python script writes the XML from the Garmin drawing. The time of day becomes a condition on the hour, and the Garmin pseudo-random sequence is replayed, so the stars land in the same places on both platforms.">
 
 ## Project structure
 
-<img src="images/structure.png" alt="Project structure of the private repository">
+<img src="images/structure.png" alt="Project structure of the private repositories">
 
 ## Roadmap
 
 - Flashlight from the watch face (a long press launches the torch toggle), and a tactical theme
 - MIP (non-AMOLED) displays
 - Public release in the Connect IQ Store: v1.0.0 of both faces is submitted and in Garmin review
+- Wear OS: All-in Live Analog, then Google Play
+- Amazfit (Zepp OS)
 
 ## Author
 
