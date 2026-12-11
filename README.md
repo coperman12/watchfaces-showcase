@@ -1,10 +1,10 @@
 # Garmin Connect IQ - watch faces and apps
 
 Watch faces and apps for Garmin watches, written in **Monkey C** with the **Connect IQ SDK**.
-The main product is **Digital Face**, a configurable digital watch face for round AMOLED watches,
-built for 41 models and running on a tactix 8.
+The two products are **Digital Face** and **Analog Face**, configurable watch faces for round AMOLED watches,
+built for 41 models. Digital Face runs on a tactix 8.
 
-> **This is a showcase.** The source code lives in a private repository, because the watch face is
+> **This is a showcase.** The source code lives in a private repository, because the watch faces are
 > headed for the Connect IQ Store. Below are the screens, what the project contains, how it is built,
 > and excerpts of the real code shown as images. Happy to walk through the full code in an interview.
 
@@ -22,6 +22,7 @@ built for 41 models and running on a tactix 8.
 | Project | Type | Status |
 |---|---|---|
 | Digital Face | Watch face | **v0.5.0**, builds for 41 round AMOLED models, in beta on the Connect IQ Store |
+| Analog Face | Watch face | **v0.2.0**, builds for 41 round AMOLED models, in beta on the Connect IQ Store |
 | Torch app | Watch app | Flashlight test: LED color and strobe |
 | Torch toggle | Watch app + complication | Turns the LED on/off and exits; publishes a complication so a watch face can launch it |
 | Probe face | Watch face | Device probe: Hebrew rendering, long press, double press, `Complications.exitTo` |
@@ -85,6 +86,42 @@ Morning · Evening · Rain · Heart-rate zone 3 · Zone 5. Each zone adds a ring
 
 Background submenu · Choosing the metric for a slot
 
+## Analog Face
+
+<p>
+  <img src="images/analog-skeleton.jpg" width="200" alt="Analog Face with skeleton hands">
+  <img src="images/analog-live-day.jpg" width="200" alt="Analog Face, live background, day">
+  <img src="images/analog-live-night.jpg" width="200" alt="Analog Face, live background, night">
+</p>
+
+The analog version of Digital Face. It keeps the same data, layouts, steps and battery arcs, backgrounds, live layers,
+languages and settings, and shows the time with hands over the data.
+
+- **8 hand styles**: skeleton (the data stays readable through it), solid, needle, dauphine, sport, ceiling fan, propeller and jet turbine
+- **The fan, propeller and jet styles** each have their own second hand: a small airplane flies around the dial on the propeller style, and the turbine in the middle of the jet style turns with the seconds. Their colors change as a set: original, black and gold, ocean, tactical, racing red
+- **Hand colors** for the first five styles: a color for the hands, a separate one for the second hand, and an optional thin frame around the hands
+- **Sleep mode**: every style turns into a thin outline with no second hand, to save the AMOLED screen and the battery
+
+<p>
+  <img src="images/analog-solid.jpg" width="150" alt="Solid hands">
+  <img src="images/analog-needle.jpg" width="150" alt="Needle hands">
+  <img src="images/analog-dauphine.jpg" width="150" alt="Dauphine hands">
+  <img src="images/analog-sport.jpg" width="150" alt="Sport hands">
+  <img src="images/analog-orange.jpg" width="150" alt="Orange hands">
+  <img src="images/analog-blue.jpg" width="150" alt="Blue dauphine hands">
+</p>
+
+Solid · Needle · Dauphine · Sport · Orange hands · Blue hands
+
+<p>
+  <img src="images/analog-fan.jpg" width="180" alt="Ceiling fan hands">
+  <img src="images/analog-propeller.jpg" width="180" alt="Propeller hands with an airplane second hand">
+  <img src="images/analog-jet.jpg" width="180" alt="Jet turbine hands">
+  <img src="images/analog-jet-gold.jpg" width="180" alt="Jet turbine hands, black and gold set">
+</p>
+
+Ceiling fan · Propeller · Jet turbine · Jet turbine in black and gold
+
 ## How it works
 
 ```mermaid
@@ -104,6 +141,13 @@ flowchart LR
 - **41 devices from one codebase.** APIs that differ between models are checked at runtime with `has`, and fonts are picked by measuring what fits each screen.
 - **Hebrew (RTL).** Digits and Hebrew words are drawn as separate strings, because a mixed string can come out in the wrong order.
 - **Testing.** Scripts build every model, run the simulator and capture only its window. Each demo variant gets its own app id, because the simulator keeps settings per app id, and states like a heart-rate zone or the weather can be fixed per variant to screenshot each one.
+
+## Trial, purchase and gift codes
+
+The store build has a 3-day trial and a one-time purchase through KiezelPay. The personal build is compiled without
+any of it: Monkey C annotations and a separate build file keep the payment library, and the extra permissions it needs,
+out of that version. A gift code unlocks one specific watch: it is derived from a hash of the watch ID and a secret
+that stays outside the repository.
 
 ## Code samples
 
@@ -144,7 +188,6 @@ One command builds the face for all 41 supported models.
 ## Roadmap
 
 - Flashlight from the watch face (a long press launches the torch toggle), and a tactical theme
-- An analog watch face
 - MIP (non-AMOLED) displays
 - Public release in the Connect IQ Store
 
