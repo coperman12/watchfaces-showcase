@@ -1,18 +1,18 @@
 # Garmin Connect IQ - watch faces and apps
 
 Watch faces and apps for Garmin watches, written in **Monkey C** with the **Connect IQ SDK**.
-The two products are **Digital Face** and **Analog Face**, configurable watch faces for round AMOLED watches,
-built for 41 models. Digital Face runs on a tactix 8.
+The two products are **All-in Live Digital** and **All-in Live Analog**, configurable watch faces for round AMOLED watches,
+built for 41 models. All-in Live Digital runs on a tactix 8.
 
 > **This is a showcase.** The source code lives in a private repository, because the watch faces are
 > headed for the Connect IQ Store. Below are the screens, what the project contains, how it is built,
 > and excerpts of the real code shown as images. Happy to walk through the full code in an interview.
 
 <p>
-  <img src="images/live-face-morning.jpg" width="200" alt="Digital Face, live background, morning">
-  <img src="images/live-face-midday.jpg" width="200" alt="Digital Face, live background, midday">
-  <img src="images/live-face-evening.jpg" width="200" alt="Digital Face, live background, evening">
-  <img src="images/live-face-night.jpg" width="200" alt="Digital Face, live background, night">
+  <img src="images/live-face-morning.jpg" width="200" alt="All-in Live Digital, live background, morning">
+  <img src="images/live-face-midday.jpg" width="200" alt="All-in Live Digital, live background, midday">
+  <img src="images/live-face-evening.jpg" width="200" alt="All-in Live Digital, live background, evening">
+  <img src="images/live-face-night.jpg" width="200" alt="All-in Live Digital, live background, night">
 </p>
 
 *The live background follows the time of day, the weather and the heart-rate zone. Screenshots from the Connect IQ simulator (fēnix 8 / tactix 8, 454×454).*
@@ -21,14 +21,14 @@ built for 41 models. Digital Face runs on a tactix 8.
 
 | Project | Type | Status |
 |---|---|---|
-| Digital Face | Watch face | **v0.5.0**, builds for 41 round AMOLED models, in beta on the Connect IQ Store |
-| Analog Face | Watch face | **v0.2.0**, builds for 41 round AMOLED models, in beta on the Connect IQ Store |
+| All-in Live Digital | Watch face | **v1.0.0**, builds for 41 round AMOLED models, submitted to the Connect IQ Store (in Garmin review) |
+| All-in Live Analog | Watch face | **v1.0.0**, builds for 41 round AMOLED models, submitted to the Connect IQ Store (in Garmin review) |
 | Torch app | Watch app | Flashlight test: LED color and strobe |
 | Torch toggle | Watch app + complication | Turns the LED on/off and exits; publishes a complication so a watch face can launch it |
 | Probe face | Watch face | Device probe: Hebrew rendering, long press, double press, `Complications.exitTo` |
 | Tools | Scripts | Build for all models, simulator screenshots, demo variants, this showcase |
 
-## Digital Face
+## All-in Live Digital
 
 - **Time and date** with seconds, a **second time zone** (including half- and quarter-hour offsets such as UTC+5:30), and current weather with high/low
 - **Two arcs**: steps toward the daily goal (footprints) and battery (cells that drain from both ends)
@@ -86,15 +86,15 @@ Morning · Evening · Rain · Heart-rate zone 3 · Zone 5. Each zone adds a ring
 
 Background submenu · Choosing the metric for a slot
 
-## Analog Face
+## All-in Live Analog
 
 <p>
-  <img src="images/analog-skeleton.jpg" width="200" alt="Analog Face with skeleton hands">
-  <img src="images/analog-live-day.jpg" width="200" alt="Analog Face, live background, day">
-  <img src="images/analog-live-night.jpg" width="200" alt="Analog Face, live background, night">
+  <img src="images/analog-skeleton.jpg" width="200" alt="All-in Live Analog with skeleton hands">
+  <img src="images/analog-live-day.jpg" width="200" alt="All-in Live Analog, live background, day">
+  <img src="images/analog-live-night.jpg" width="200" alt="All-in Live Analog, live background, night">
 </p>
 
-The analog version of Digital Face. It keeps the same data, layouts, steps and battery arcs, backgrounds, live layers,
+The analog version of All-in Live Digital. It keeps the same data, layouts, steps and battery arcs, backgrounds, live layers,
 languages and settings, and shows the time with hands over the data.
 
 - **8 hand styles**: skeleton (the data stays readable through it), solid, needle, dauphine, sport, ceiling fan, propeller and jet turbine
@@ -189,7 +189,7 @@ One command builds the face for all 41 supported models.
 
 - Flashlight from the watch face (a long press launches the torch toggle), and a tactical theme
 - MIP (non-AMOLED) displays
-- Public release in the Connect IQ Store
+- Public release in the Connect IQ Store: v1.0.0 of both faces is submitted and in Garmin review
 
 ## Author
 
